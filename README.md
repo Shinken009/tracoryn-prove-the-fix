@@ -4,7 +4,7 @@
 
 Graph-powered selective revalidation for AI agents.
 
-> **Development prototype · Source release pending.** This repository currently provides the project overview. The runnable competition candidate and reproducible database are not yet published here.
+> **Development prototype · Source release pending.** This repository currently provides the project overview and evaluation documentation. The runnable competition candidate and verified database are not yet published here.
 
 ## The problem
 
@@ -43,9 +43,19 @@ A frozen synthetic corpus contains 12 scenarios, evaluated in three repetitions 
 
 These results apply to the evaluated corpus only. They are not a claim of lower end-to-end latency, general graph coverage, production readiness, or a security guarantee. The interactive workbench uses a fixed graph; the calibration harness evaluates additional synthetic topologies.
 
+For the experimental design, case-level check counts and interpretation, see [Evaluation protocol and recorded results](docs/evaluation.md).
+
+## Where the data lives
+
+The planned competition store is [`data/tracoryn.rl`](data/README.md), a single-file Relate database generated from the synthetic fixture. **The database is not included yet.** The current private laboratory uses a temporary store and separate command processes; verification of a copied store in a new isolated worker is a distinct acceptance step.
+
+## Setup and run
+
+The runnable candidate is pending release review. Installation and reproduction instructions will be added only with the validated source and its exact requirements. This overview alone is not a runnable submission.
+
 ## Status
 
-The prototype is under development. The reviewed laboratory has no publicly hosted runtime. Source distribution, third-party dependency review, the verified standalone store, and final competition materials are pending. No executable or saved database is provided by this initial repository overview.
+The prototype is under development. The reviewed laboratory has no publicly hosted runtime. Source distribution, third-party dependency review, the verified standalone store, and final competition materials are pending. No executable, runnable source, or saved database is provided by this documentation-stage repository.
 
 ## AI-assisted development
 

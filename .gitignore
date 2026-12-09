@@ -1,0 +1,40 @@
+# Local execution state and acquisition artifacts (never commit)
+.private-lab*/
+*.deb
+*.exe
+*.dll
+*.so
+*.dylib
+relate-linux-*
+relate-darwin-*
+relate-windows-*
+release/
+out/
+receipts/
+browser-qa/
+qa-*.json
+*.sqlite
+*.sqlite3
+*.db
+*.writer
+*.rl
+# Exception for the reviewed synthetic submission store only.
+!/data/tracoryn.rl
+# The exception is not publication authorization.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+*.log
+*.zip
+*.tar
+*.tar.gz
+.DS_Store
+Thumbs.db
