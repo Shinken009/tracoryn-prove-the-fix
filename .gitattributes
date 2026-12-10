@@ -1,3 +1,6 @@
+# Stable source manifest across Windows and Unix-style checkouts.
+* text eol=lf
+
 # Generated checkout paths must preserve the bytes of the approved static snapshot
 # and the frozen test vectors; these are also verified by their SHA-256.
 web/index.html -text
