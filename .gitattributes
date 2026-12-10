@@ -1,0 +1,11 @@
+# Generated checkout paths must preserve the bytes of the approved static snapshot
+# and the frozen test vectors; these are also verified by their SHA-256.
+web/index.html -text
+web/demo/index.html -text
+web/assets/favicon.svg -text
+contracts/c4-frozen.json -text whitespace=cr-at-eol
+tracoryn/*.py text eol=lf
+web/real/* text eol=lf
+experiments/j0/qualify.py text eol=lf
+release-pins/SHA256SUMS -text
+release-pins/release.pub -text

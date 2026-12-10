@@ -1,64 +1,39 @@
 # Tracoryn — Prove the Fix
 
-**A fix is not proof.**
+**A fix is not proof.** Graph-powered selective revalidation for AI agents.
 
-Graph-powered selective revalidation for AI agents.
+Development prototype. This source candidate includes a fixed synthetic fixture, not a hosted backend, prebuilt executables, or a saved database. Relate is downloaded separately from its official release and a temporary store is generated at runtime.
 
-> **Development prototype · Source release pending.** This repository currently provides the project overview and evaluation documentation. The runnable competition candidate and verified database are not yet published here.
+## What Relate does
 
-## The problem
+Relate v1.5.0 stores the dependency graph and evidence history in single-file mode. Its CLI runs the Cypher queries that trace Inventory → A → B and Catalog → C. Python separately checks evidence scope, freshness and approval. There is no replacement engine in the real workbench.
 
-When an agent's tool or input changes, earlier decisions can become unsafe to reuse. Rechecking everything may also introduce unnecessary work. Tracoryn explores a third approach: trace the affected dependencies, execute targeted checks, and require current approved evidence before restoring authorization.
+A breaking change makes A and B ineligible for reuse; independent decision C stays authorized. Correcting the contract does not restore authorization. A new PASS is necessary but is not itself approval. After approval, A and B regain authorization without removing the earlier failure.
 
-## How Tracoryn uses Relate
+## Run the fixed laboratory
 
-The controlled laboratory uses Relate v1.5.0 in **single-file mode**. Relate stores the dependency graph and event history and executes Cypher queries to identify direct and transitive dependencies. A separate Python authority evaluates the checks and authorization rules.
+**Verified host path:** Windows x64, PowerShell, Python 3.11+ without optimization, Windows OpenSSH client (`ssh-keygen`), and Docker with Linux AMD64 and cgroups v2. No paid AI services, API keys, database server, or browser packages are needed for the default replay. Other hosts are not qualified here.
 
-The fixed synthetic scenario contains two independent sources:
+From the root of the checkout:
 
-```mermaid
-flowchart LR
-    I[Inventory] --> A[Decision A]
-    A --> B[Decision B]
-    C0[Catalog] --> C[Decision C]
+```powershell
+docker pull --platform linux/amd64 docker.io/library/python@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+python scripts/judge_lab.py prepare
+python scripts/judge_lab.py verify
+python scripts/judge_lab.py open
 ```
 
-An incompatible inventory revision blocks reuse of A and B while C remains independent. A subsequent correction does not restore authorization by itself: current checks must pass and the evidence must be approved. The historical failure remains visible.
+- `prepare` fetches the [official Relate v1.5.0 release](https://github.com/relatedb/relate/releases/tag/v1.5.0), selected source files pinned to the upstream commit, and the pinned Debian OpenSSH package. It verifies the official signed checksum manifest (SSHSIG), artifact SHA-256 and matching embedded package inventory. The upstream Git tag is not signed. This step does not execute Relate.
+- `verify` replays J0/J1/C4 inside a disposable worker without network, with synthetic inputs only. It saves four local receipts in `.private-lab/`. No runtime files belong in Git.
+- `open` prints a loopback URL for the **real** workbench. The default interactive worker lasts at most 30 minutes. Ctrl+C stops the relay and removes the worker and its transient store.
+- If acquisition stops or you want another verification, select a new directory, e.g. `--state .private-lab-retry` on all three commands. An unavailable official input or a mismatch must stop the run. Do not replace pins, copy an arbitrary executable into the state folder, expose the relay, or feed it arbitrary or sensitive data.
 
-Single-file mode keeps the graph and recorded evidence together without requiring a dedicated database server. Separate processes in the laboratory reopen the same store. Export and verification of the standalone competition database remain pending.
+In the real workbench, select B and trace Inventory → A → B. Apply the incompatible v2, then the corrected v3. Run current checks and observe PASS with approval pending. Approve, then reload within the same worker to confirm the v2 failure is still in history.
 
-## Controlled evaluation
+For a browser-only illustration, run `python -m http.server 8000 --bind 127.0.0.1 --directory web`. Open `http://127.0.0.1:8000/demo/index.html`. That UI is synthetic: it neither runs Relate nor stores the graph.
 
-A frozen synthetic corpus contains 12 scenarios, evaluated in three repetitions (36 runs). The recorded laboratory results compare selective revalidation against exhaustive checks and reuse without checking.
+## Evidence and limits
 
-| Measure | Recorded result |
-| --- | ---: |
-| Selective checks | 72 |
-| Exhaustive checks | 111 |
-| Reduction in checks | 35.1% |
-| Missed impacts | 0 |
-| Unsafe authorizations under selective revalidation | 0 |
-| Unsafe authorizations when reusing without checks | 42 |
-| Decision differences versus exhaustive revalidation | 0 |
+In the frozen C4 corpus (12 cases × 3 repetitions), selective revalidation ran 72 checks versus 111 for exhaustive revalidation (35.1% fewer). The two strategies returned the same authorization decisions, with no unsafe authorizations in that corpus. Reuse without checking yielded 42 unsafe authorizations. These are counts, not elapsed time, cost, or a production-safety claim. Coverage marked unknown explicitly uses exhaustive checks. See the [evaluation protocol](docs/evaluation.md), [data handling](data/README.md), [runtime limits](docs/risk.md), and [third-party notice](NOTICE.md).
 
-These results apply to the evaluated corpus only. They are not a claim of lower end-to-end latency, general graph coverage, production readiness, or a security guarantee. The interactive workbench uses a fixed graph; the calibration harness evaluates additional synthetic topologies.
-
-For the experimental design, case-level check counts and interpretation, see [Evaluation protocol and recorded results](docs/evaluation.md).
-
-## Where the data lives
-
-The planned competition store is [`data/tracoryn.rl`](data/README.md), a single-file Relate database generated from the synthetic fixture. **The database is not included yet.** The current private laboratory uses a temporary store and separate command processes; verification of a copied store in a new isolated worker is a distinct acceptance step.
-
-## Setup and run
-
-The runnable candidate is pending release review. Installation and reproduction instructions will be added only with the validated source and its exact requirements. This overview alone is not a runnable submission.
-
-## Status
-
-The prototype is under development. The reviewed laboratory has no publicly hosted runtime. Source distribution, third-party dependency review, the verified standalone store, and final competition materials are pending. No executable, runnable source, or saved database is provided by this documentation-stage repository.
-
-## AI-assisted development
-
-ChatGPT supported research synthesis, product design, and documentation. OpenAI Codex supported implementation, integration, testing, and laboratory reproduction.
-
-Developed by Roberto Pizarro Díaz / R4Logic.
+The Tracoryn source license is pending owner selection. This review candidate does not grant reuse rights, approve distribution or certify the runtime for other inputs or environments.

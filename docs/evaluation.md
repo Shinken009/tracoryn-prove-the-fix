@@ -61,6 +61,6 @@ The workbench explicitly separates passing a check from approving current eviden
 
 The measured reduction concerns check executions, not elapsed time, token cost, or production risk. The corpus is synthetic and bounded. The workbench is a fixed-scenario prototype, not a general-purpose impact planner. The unknown-coverage fallback is evaluated using an explicit coverage condition in the harness, not automatic completeness detection.
 
-The original controlled experiment and a clean-source replay were reported as passing. A further independent arithmetic recount agrees with the published counts; that recount did not execute Relate. Fresh acquisition, full release replay, and distribution approval are separate questions.
+The original controlled experiment and the isolated clean-source replay executed Relate. An independent arithmetic recount also matched these counts; the recount itself did not run the engine. See the README for how to reproduce the fixture. A replay pass is not approval to distribute or use this runtime outside the tested boundary.
 
-Runnable source and independently reopenable database: pending publication review.
+The source candidate intentionally contains no saved database. The harness creates temporary stores locally.

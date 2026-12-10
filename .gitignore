@@ -18,9 +18,7 @@ qa-*.json
 *.db
 *.writer
 *.rl
-# Exception for the reviewed synthetic submission store only.
-!/data/tracoryn.rl
-# The exception is not publication authorization.
+# No frozen or generated Relate store belongs in this repository.
 .env
 .env.*
 *.pem
@@ -38,3 +36,7 @@ node_modules/
 *.tar.gz
 .DS_Store
 Thumbs.db
+*.webm
+*.mp4
+*.mkv
+/private-evidence/

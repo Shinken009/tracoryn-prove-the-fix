@@ -1,0 +1,7 @@
+# relate-release-version: v1.5.0
+fc4eec69a6bd1d6ece7a08fb058171d932aeee0ab4c53b6b8be194263a59dd1c  relate-linux-amd64
+37a104fa1a8e0b2fe5cb92c6e9e3a44631c44afe2edf94f1765888d53493e9d9  relate-linux-arm64
+eb2df5b75b48c0983ac075242bdfa94f986bea63a621bf4ee9b24c65fc18e855  relate-darwin-amd64
+1f005bd8d1b7167446d6c95e4269905a331fa16197df86cb1476344fa1f03e5b  relate-darwin-arm64
+0d4780e20e8cdc4513870bd1d21b9a828ee4a481e3e9f3848c5adaf5a0f2bc8a  relate-windows-amd64.exe
+cc07b4f73dff8cdfc441694c1cdfc9b7553648fed34c7da0ed5676e47b2ad305  assets.json

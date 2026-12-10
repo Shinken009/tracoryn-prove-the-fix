@@ -1,0 +1,34 @@
+{
+  "scope": "offline-synthetic-j0-only",
+  "artifact_sha256": "fc4eec69a6bd1d6ece7a08fb058171d932aeee0ab4c53b6b8be194263a59dd1c",
+  "release": "v1.5.0",
+  "upstream_commit": "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68",
+  "upstream_tag_signed": false,
+  "provenance": "Prior explicit offline-fixture alternative: signed official manifest, exact artifact digest and pinned source commit.",
+  "package_count": 236,
+  "section_sha256": "d89bf28f003585c4e640c4799a11d33b3e3af48c9bc29ab5820beb681431a3b7",
+  "cargo_lock_git_blob": "263f0cf61ba94652d52585034e99f5ba3d73bd63",
+  "notices_sha256": "e98fee08c8eaa2769d37debf670ed544c99bcea34cc8bbd1b9d44e2b02c685ea",
+  "reviewed_license_expressions_and_system_notes": [
+    "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 AND ISC",
+    "Apache-2.0 AND MIT",
+    "Apache-2.0 OR MIT",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "GPL-3.0-or-later WITH GCC-exception-3.1 (system libgcc_s, Debian notices apply)",
+    "ISC",
+    "LGPL-2.1-or-later (system glibc, Debian notices apply)",
+    "MIT",
+    "MIT OR Apache-2.0",
+    "Zlib"
+  ],
+  "holds": [
+    "No untrusted inputs, runtime redistribution, public source distribution, hosted runtime or production."
+  ],
+  "scope_notice": "Exact prior artifact and synthetic isolated fixture only. Not a complete SBOM, license grant, or absence of vulnerabilities."
+}

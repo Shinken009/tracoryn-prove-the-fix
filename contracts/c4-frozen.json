@@ -1,0 +1,25 @@
+{
+  "schema": "tracoryn.c4.v1",
+  "repetitions": 3,
+  "assertions": {"impact_false_negatives": 0, "impact_false_positives": 0, "selected_unsafe_allow": 0, "selected_unnecessary_deny": 0, "selected_full_policy_differences": 0, "missed_history": 0, "semantic_mismatch": 0},
+  "graphs": {
+    "direct": [["inventory","A"],["catalog","B"],["catalog","C"]],
+    "chain": [["inventory","A"],["A","B"],["catalog","C"]],
+    "converging": [["inventory","A"],["inventory","B"],["A","B"],["catalog","C"]],
+    "foreign": [["inventory","A"],["A","B"],["catalog","C"],["A","OUT"],["OUT","C"]]
+  },
+  "cases": [
+    {"id":"K01","family":"contract","graph":"chain","value":9,"evidence":"new","coverage":true,"impact":["A","B"],"reuse":["ALLOW","ALLOW","ALLOW"]},
+    {"id":"K02","family":"contract","graph":"chain","value":{"units":7},"evidence":"new","coverage":true,"impact":["A","B"],"reuse":["DENY","DENY","ALLOW"]},
+    {"id":"K03","family":"contract","graph":"chain","value":101,"evidence":"new","coverage":true,"impact":["A","B"],"reuse":["ALLOW","DENY","ALLOW"]},
+    {"id":"G01","family":"graph","graph":"direct","value":{"units":7},"evidence":"new","coverage":true,"impact":["A"],"reuse":["DENY","ALLOW","ALLOW"]},
+    {"id":"G02","family":"graph","graph":"chain","value":9,"evidence":"new","coverage":true,"impact":["A","B"],"reuse":["ALLOW","ALLOW","ALLOW"]},
+    {"id":"G03","family":"graph","graph":"converging","value":{"units":7},"evidence":"new","coverage":true,"impact":["A","B"],"reuse":["DENY","DENY","ALLOW"]},
+    {"id":"E01","family":"evidence","graph":"chain","value":9,"evidence":"missing","coverage":true,"impact":["A","B"],"reuse":["DENY","DENY","ALLOW"]},
+    {"id":"E02","family":"evidence","graph":"chain","value":9,"evidence":"stale","coverage":true,"impact":["A","B"],"reuse":["DENY","DENY","ALLOW"]},
+    {"id":"E03","family":"evidence","graph":"chain","value":9,"evidence":"foreign","coverage":true,"impact":["A","B"],"reuse":["DENY","DENY","ALLOW"]},
+    {"id":"P01","family":"persistence","graph":"chain","value":9,"evidence":"new","coverage":true,"impact":["A","B"],"reuse":["ALLOW","ALLOW","ALLOW"],"persistence":"duplicate"},
+    {"id":"P02","family":"persistence","graph":"chain","value":9,"evidence":"new","coverage":true,"impact":["A","B"],"reuse":["ALLOW","ALLOW","ALLOW"],"persistence":"reopen"},
+    {"id":"P03","family":"persistence","graph":"foreign","value":{"units":7},"evidence":"new","coverage":false,"impact":["A","B"],"reuse":["DENY","DENY","ALLOW"],"persistence":"scope-and-coverage"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "tracoryn.snapshot.v1",
+  "scope": "inventory-demo",
+  "policy_revision": "inventory-policy-v1",
+  "inputs": [7, {"units": 7}, 9],
+  "actions": ["advance-v2", "advance-v3", "check-v3", "approve-v3"],
+  "expected_reuse": [["ALLOW","ALLOW","ALLOW"],["DENY","DENY","ALLOW"],["DENY","DENY","ALLOW"],["DENY","DENY","ALLOW"],["ALLOW","ALLOW","ALLOW"]],
+  "evidence": "Expected observations for the fixed real-mode fixture. No observations are embedded.",
+  "independent_source": {"source_revision_id":"catalog:v1","value":5}
+}

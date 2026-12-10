@@ -1,0 +1,16 @@
+{
+  "format_version": 1,
+  "runtime": {
+    "release": "https://github.com/relatedb/relate/releases/tag/v1.5.0",
+    "commit": "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68",
+    "tag_signed": false,
+    "manifest_signature": "SSHSIG",
+    "manifest_sha256": "f2694c34bb95b006260e26a1c802b0aeb942f306e8b95f80fe6e461810c1940e",
+    "asset": "relate-linux-amd64",
+    "asset_sha256": "fc4eec69a6bd1d6ece7a08fb058171d932aeee0ab4c53b6b8be194263a59dd1c",
+    "bundled": false,
+    "fixture": "synthetic-offline-only"
+  },
+  "store_bundled": false,
+  "checksums": "SHA256SUMS.txt"
+}
