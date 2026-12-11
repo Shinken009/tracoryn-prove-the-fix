@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Tracoryn — Prove the Fix | Competition presentation</title>
+<link rel="icon" href="tracoryn.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pitch.css">
+<script defer src="pitch.js"></script>
+</head>
+<body>
+<a class="skip" href="#presentation">Skip to presentation</a>
+<header class="mast">
+  <div class="shell mast-inner">
+    <a class="mark" href="#opening" aria-label="Tracoryn, go to opening">
+      <img src="tracoryn.svg" width="42" height="42" alt="">
+      <span>TRACORYN<small>PROVE THE FIX</small></span>
+    </a>
+    <span class="badge"><span aria-hidden="true"></span> Competition edition · in development</span>
+  </div>
+</header>
+
+<main class="shell" id="presentation" tabindex="-1">
+  <div class="deck-top">
+    <p class="eyebrow">Competition pitch <span class="eyebrow-separator" aria-hidden="true">/</span> Relate 1.5.0</p>
+    <p class="count" data-count hidden></p>
+  </div>
+
+  <div class="stage">
+    <section class="slide slide-cover" id="opening" aria-labelledby="opening-title">
+      <div class="cover-copy">
+        <p class="label label-gold">01 · The problem</p>
+        <h1 id="opening-title" tabindex="-1">A fix is<br>not proof<span>.</span></h1>
+        <p class="lead">When a dependency changes, should an agent reuse its earlier decisions?</p>
+        <p class="cover-note">Tracoryn traces what changed, checks the evidence, and keeps authorization separate.</p>
+      </div>
+      <aside class="cover-aside" aria-label="Reading guide">
+        <p class="eyebrow">What you will see</p>
+        <ol class="cover-list">
+          <li><strong>Trace the impact.</strong><span>Know which decisions depend on what changed.</span></li>
+          <li><strong>Check the evidence.</strong><span>A new PASS is not an approval.</span></li>
+          <li><strong>Preserve the record.</strong><span>A later approval does not erase a failure.</span></li>
+        </ol>
+        <p class="quiet">Real offline laboratory run. Synthetic scenario.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="impact" aria-labelledby="impact-title">
+      <div class="slide-heading">
+        <p class="label label-light">02 · Selective revalidation</p>
+        <h2 id="impact-title" tabindex="-1">Trace the impact.</h2>
+        <p class="lead">When the Inventory contract breaks, A and B are blocked. C has a different source and stays authorized.</p>
+      </div>
+      <div class="graph" aria-label="Simplified dependency graph">
+        <p class="eyebrow">Illustrative dependency graph · v2</p>
+        <ol class="path path-impact" aria-label="Affected path, Inventory through A to B">
+          <li><span class="mini">Source</span><strong>Inventory v2</strong><span>Incompatible output</span></li>
+          <li><span class="mini">Direct</span><strong>Decision A</strong><span class="deny">DENY</span></li>
+          <li><span class="mini">Transitive</span><strong>Decision B</strong><span class="deny">DENY</span></li>
+        </ol>
+        <ol class="path path-separate" aria-label="Independent path, Catalog to C">
+          <li><span class="mini">Source</span><strong>Catalog v1</strong><span>Unaffected</span></li>
+          <li><span class="mini">Independent</span><strong>Decision C</strong><span class="allow">ALLOW</span></li>
+        </ol>
+      </div>
+      <p class="footnote"><strong>Relate's role:</strong> the offline Relate 1.5.0 worker reads dependencies and evidence. This slide is a diagram, not a live query.</p>
+    </section>
+
+    <section class="slide" id="approval" aria-labelledby="approval-title">
+      <div class="slide-heading">
+        <p class="label label-light">03 · Evidence policy</p>
+        <h2 id="approval-title" tabindex="-1">Passing is not approval.</h2>
+        <p class="lead">A current PASS alone does not restore authorization. Approval is a separate step.</p>
+      </div>
+      <ol class="moments">
+        <li><p class="mini">v2 · Incompatible</p><strong class="deny">FAIL</strong><p>A and B are denied.</p></li>
+        <li><p class="mini">v3 · Fixed</p><strong>UNKNOWN</strong><p>No current check yet; earlier evidence is stale. A and B stay denied.</p></li>
+        <li><p class="mini">v3 · Checked</p><strong class="pending">PASS · PENDING</strong><p>The current check passed. A and B still stay denied.</p></li>
+        <li><p class="mini">v3 · Approved</p><strong class="allow">ALLOW</strong><p>A and B regain authorization. C never lost it.</p></li>
+      </ol>
+      <div class="callout"><strong>Failure retained.</strong> After reload within the same run, the v2 FAIL is still visible. This is not a disaster-recovery test.</div>
+    </section>
+
+    <section class="slide" id="demo" aria-labelledby="demo-title">
+      <div class="slide-heading">
+        <p class="label label-light">04 · Recorded replay</p>
+        <h2 id="demo-title" tabindex="-1">Watch the real run.</h2>
+        <p class="lead">Real offline Relate 1.5.0 execution on synthetic inputs. Watch for PASS / PENDING while A and B are still denied.</p>
+      </div>
+      <div class="demo-grid">
+        <figure class="player">
+          <video aria-label="Recorded Tracoryn Relate replay" controls playsinline preload="metadata" width="1920" height="1080">
+            <source src="media/Tracoryn-review-en-1080p.mp4" type="video/mp4">
+            Your browser cannot play the video here. Open the MP4 using the link below.
+          </video>
+          <figcaption>1:39 · English captions embedded · no audio. The concluding results card is derived from the C4 receipt, not a live benchmark.</figcaption>
+        </figure>
+        <div class="demo-text">
+          <p class="eyebrow">What happens in the clip</p>
+          <ol>
+            <li>Break v2: A/B deny; C remains allowed.</li>
+            <li>Fix v3 and check: PASS, approval pending.</li>
+            <li>Approve: A/B allow; reload retains v2 FAIL.</li>
+          </ol>
+          <div class="media-links">
+            <a href="media/Tracoryn-review-en-1080p.mp4">Open MP4</a>
+            <a href="media/Tracoryn-en.srt" download>Download English SRT</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="results" aria-labelledby="results-title">
+      <div class="slide-heading">
+        <p class="label label-light">05 · C4 receipt</p>
+        <h2 id="results-title" tabindex="-1">Same decisions. Fewer checks.</h2>
+        <p class="lead">12 fixed synthetic cases × 3 repetitions · 36 runs</p>
+      </div>
+      <figure class="results">
+        <div class="bars" role="img" aria-label="Exhaustive: 111 check executions. Selective: 72 check executions. Both use the same scale.">
+          <div class="bar-row"><strong>Exhaustive</strong><div class="bar-track"><span class="bar full"></span></div><b>111</b></div>
+          <div class="bar-row"><strong>Selective</strong><div class="bar-track"><span class="bar selected"></span></div><b>72</b></div>
+        </div>
+        <figcaption>35.1% fewer check executions; 0 differences in authorization decisions versus exhaustive in these 36 runs.</figcaption>
+      </figure>
+      <p class="footnote">This measures check counts only. It does not establish latency, cost savings, or production safety.</p>
+    </section>
+
+    <section class="slide slide-close" id="scope" aria-labelledby="scope-title">
+      <div class="slide-heading">
+        <p class="label label-light">06 · Reproducibility and limits</p>
+        <h2 id="scope-title" tabindex="-1">Follow the evidence.</h2>
+        <p class="lead">Trace impact. Verify evidence. Restore authorization.</p>
+      </div>
+      <div class="scope-grid">
+        <article class="scope-card"><p class="eyebrow">Observed in this lab</p><h3>What was tested</h3><p>Official Relate 1.5.0 in an isolated offline worker, with a synthetic fixture, a recorded replay, and bounded C4 check counts.</p></article>
+        <article class="scope-card"><p class="eyebrow">Source candidate</p><h3>What can be reproduced</h3><p>Verified source baseline <code>ff49139</code>. Source only, with instructions to acquire official Relate separately; no binary or store is shipped.</p></article>
+        <article class="scope-card"><p class="eyebrow">Release boundary</p><h3>What is not claimed</h3><p>No production assurance or performance generalization. This presentation is a static companion, not a hosted demo or proof of a contest submission.</p></article>
+      </div>
+      <div class="callout"><strong>Keep the two proofs separate:</strong> the replay shows why the policy behaves as it does; the C4 receipt quantifies check counts within one fixed corpus.</div>
+    </section>
+  </div>
+
+  <nav class="controls" aria-label="Presentation scenes">
+    <a class="step-link" data-prev href="#opening" aria-label="Previous scene" hidden>← <span>Previous</span></a>
+    <ol class="index">
+      <li><a href="#opening"><span aria-hidden="true">01</span><span class="sr-only">The problem</span></a></li>
+      <li><a href="#impact"><span aria-hidden="true">02</span><span class="sr-only">Trace the impact</span></a></li>
+      <li><a href="#approval"><span aria-hidden="true">03</span><span class="sr-only">Passing is not approval</span></a></li>
+      <li><a href="#demo"><span aria-hidden="true">04</span><span class="sr-only">Recorded replay</span></a></li>
+      <li><a href="#results"><span aria-hidden="true">05</span><span class="sr-only">C4 results</span></a></li>
+      <li><a href="#scope"><span aria-hidden="true">06</span><span class="sr-only">Reproducibility and limits</span></a></li>
+    </ol>
+    <a class="step-link next" data-next href="#impact" aria-label="Next scene" hidden><span>Next</span> →</a>
+  </nav>
+  <div class="deck-bottom"><p>Tracoryn · Prove the Fix · <a href="README.md">Presentation materials &amp; rights</a></p><p data-key-hint hidden>← / → Move between scenes</p></div>
+  <div class="sr-only" data-announcement aria-live="polite" aria-atomic="true"></div>
+</main>
+</body>
+</html>

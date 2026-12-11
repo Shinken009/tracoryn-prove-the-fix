@@ -38,6 +38,15 @@ For a browser-only illustration, run `python -m http.server 8000 --bind 127.0.0.
 
 In the frozen C4 corpus (12 cases × 3 repetitions), selective revalidation ran 72 checks versus 111 for exhaustive revalidation (35.1% fewer). The two strategies returned the same authorization decisions, with no unsafe authorizations in that corpus. Reuse without checking yielded 42 unsafe authorizations. These are counts, not elapsed time, cost, or a production-safety claim. Coverage marked unknown explicitly uses exhaustive checks. See the [evaluation protocol](docs/evaluation.md), [data handling](data/README.md), [runtime limits](docs/risk.md), and [third-party notice](NOTICE.md).
 
+## Competition presentation
+
+See the [presentation guide](presentation/README.md) or the
+[98.8-second captioned demo video](presentation/media/Tracoryn-review-en-1080p.mp4).
+To use the interactive slides, open `presentation/index.html` from a local
+clone or downloaded repository archive; it needs no server or backend.
+The video records actual offline Relate execution using synthetic data.
+The separate C4 card summarizes a saved result; it is not a live replay.
+
 ## License and scope
 
 Tracoryn's original code, scripts, tests and synthetic fixtures use the [MIT License](LICENSE). The name, logos, visual identity, and any competition video and presentation materials are excluded from MIT; see [NOTICE](NOTICE.md). Third-party components retain their original licenses. The Relate v1.5.0 download and offline execution path are supported only for this fixed synthetic competition fixture; no production or hosted use is implied.

@@ -1,0 +1,51 @@
+1
+00:00:00,550 --> 00:00:03,300
+A fix is not an authorization.
+
+2
+00:00:10,365 --> 00:00:15,055
+This is a real offline Relate run with synthetic data.
+All three decisions are initially authorized.
+
+3
+00:00:15,275 --> 00:00:19,219
+Inventory supports A, and A affects B. C depends on a
+separate catalog.
+
+4
+00:00:27,662 --> 00:00:32,606
+Version two changes the output type. A and B are
+blocked; independent C stays authorized.
+
+5
+00:00:41,607 --> 00:00:46,885
+Version three fixes the contract, but its current check
+has not run. A and B are still blocked.
+
+6
+00:00:52,242 --> 00:00:56,298
+The new check passes. Approval is still pending, so A
+and B stay blocked.
+
+7
+00:01:06,340 --> 00:01:09,090
+Only separate approval restores authorization.
+
+8
+00:01:12,987 --> 00:01:17,765
+After reload, the version two failure is still in
+history, alongside the approved fix.
+
+9
+00:01:20,122 --> 00:01:25,678
+In this fixed benchmark, 72 selected checks matched the
+policy decisions from 111 exhaustive checks.
+
+10
+00:01:25,878 --> 00:01:30,322
+Twelve cases, repeated three times. This is a check
+count, not a latency result.
+
+11
+00:01:34,105 --> 00:01:36,855
+Recheck the fix. Authorize separately.

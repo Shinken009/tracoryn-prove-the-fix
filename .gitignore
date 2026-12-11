@@ -38,5 +38,6 @@ node_modules/
 Thumbs.db
 *.webm
 *.mp4
+!/presentation/media/Tracoryn-review-en-1080p.mp4
 *.mkv
 /private-evidence/

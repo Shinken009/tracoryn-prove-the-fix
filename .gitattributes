@@ -12,3 +12,10 @@ web/real/* text eol=lf
 experiments/j0/qualify.py text eol=lf
 release-pins/SHA256SUMS -text
 release-pins/release.pub -text
+
+# Preserve authorized competition media and identity as reviewed.
+presentation/media/* -text
+presentation/gallery/*.png -text
+presentation/tracoryn.svg -text
+presentation/pitch.css -text whitespace=cr-at-eol
+presentation/pitch.js -text whitespace=cr-at-eol
