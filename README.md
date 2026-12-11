@@ -4,6 +4,10 @@
 
 Development prototype for the Relate by Neo4j Hackathon. This repository includes a fixed synthetic fixture, not a hosted backend, prebuilt executables, or a saved database. Relate is downloaded separately from its official release and a temporary store is generated at runtime.
 
+## Competition demo
+
+[Watch the final narrated demo on YouTube](https://youtu.be/jY_aTUFNU4E) — 107.8 seconds, English narration and captions. Recorded Relate execution on a controlled synthetic scenario.
+
 ## What Relate does
 
 Relate v1.5.0 stores the dependency graph and evidence history in single-file mode. Its CLI runs the Cypher queries that trace Inventory → A → B and Catalog → C. Python separately checks evidence scope, freshness and approval. There is no replacement engine in the real workbench.
@@ -41,7 +45,7 @@ In the frozen C4 corpus (12 cases × 3 repetitions), selective revalidation ran 
 ## Competition presentation
 
 See the [presentation guide](presentation/README.md) or the
-[98.8-second captioned demo video](presentation/media/Tracoryn-review-en-1080p.mp4).
+[original 98.8-second captioned technical replay (no audio)](presentation/media/Tracoryn-review-en-1080p.mp4).
 To use the interactive slides, open `presentation/index.html` from a local
 clone or downloaded repository archive; it needs no server or backend.
 The video records actual offline Relate execution using synthetic data.
